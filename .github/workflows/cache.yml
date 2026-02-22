@@ -1,0 +1,34 @@
+name: Dependency Caching Assignment
+
+# This tells GitHub to run this action when you push code, 
+# or when you manually click a "Run" button.
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      # 1. This step downloads your repository's code onto the runner machine
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. This is the caching step. It looks for a saved cache using your specific key.
+      - name: Setup Cache
+        id: my-cache # We give this an ID so the next step can reference it
+        uses: actions/cache@v4
+        with:
+          path: dummy-dependencies # The folder we want to save/restore
+          key: cache-aa6a092       # THE EXACT KEY REQUIRED BY YOUR ASSIGNMENT
+
+      # 3. THE EXACT STEP NAME REQUIRED BY YOUR ASSIGNMENT
+      - name: prime-cache-aa6a092
+        run: |
+          # This prints whether the cache was found (true) or not (false/empty)
+          echo "Cache hit result: ${{ steps.my-cache.outputs.cache-hit }}"
+          
+          # We create the dummy folder here. 
+          # When the workflow finishes, GitHub will take this folder 
+          # and save it to the cache so it's ready for the next run!
+          mkdir -p dummy-dependencies
+          echo "Fake downloaded data" > dummy-dependencies/fake-data.txt
